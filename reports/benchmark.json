@@ -1,0 +1,60 @@
+{
+  "inproc_submit": {
+    "transport": "in-process SubmissionService.submit",
+    "n": 200,
+    "warmup": 20,
+    "p50_ms": 0.05097900429973379,
+    "p95_ms": 0.07951675506774335,
+    "p99_ms": 0.09661396572482743,
+    "max_ms": 0.62566100677941,
+    "mean_ms": 0.05732895479013678,
+    "sla_p99_ms": 65.0,
+    "pass": true
+  },
+  "http_submit": {
+    "transport": "HTTP POST /api/v1/submit (localhost)",
+    "n": 100,
+    "p50_ms": 0.876,
+    "p95_ms": 1.262,
+    "p99_ms": 1.364,
+    "max_ms": 1.402,
+    "mean_ms": 0.919,
+    "sla_p99_ms": 65.0,
+    "pass": true
+  },
+  "memory_300x900": {
+    "grid_shape": [
+      300,
+      900
+    ],
+    "steps": 15,
+    "elapsed_s": 13.552,
+    "peak_rss_kib": 103812,
+    "peak_rss_mib": 101.38,
+    "closure_rel": 1.3789990682044864e-16,
+    "toe_x_m": 2990.450971978068,
+    "status": "ok",
+    "sla_mib": 520.0,
+    "pass": true
+  },
+  "evaluate_interactive": {
+    "profile": "interactive",
+    "elapsed_s": 24.708,
+    "steps": 43,
+    "duration_days": 60.0,
+    "toe_x_m": 2987.94,
+    "closure_rel": 1.5250867353738518e-16,
+    "wells": [
+      {
+        "id": "P-01",
+        "kind": "pumping",
+        "produced_salinity_g_l": 0.0
+      },
+      {
+        "id": "I-01",
+        "kind": "injection",
+        "produced_salinity_g_l": null
+      }
+    ]
+  }
+}

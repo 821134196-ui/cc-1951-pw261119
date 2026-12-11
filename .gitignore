@@ -32,3 +32,11 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Archived acceptance evidence (machine-generated console log, kept with reports)
+!reports/acceptance_run.log

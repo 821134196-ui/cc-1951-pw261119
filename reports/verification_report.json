@@ -1,0 +1,123 @@
+{
+  "tool": "coastal_salt.verify",
+  "generated_at_utc": "2026-12-11T07:01:57Z",
+  "quick": false,
+  "elapsed_s": 18.19,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "1_closed_boundaries_conservation",
+      "passed": true,
+      "metrics": {
+        "closure_rel": 0.0,
+        "closure_abs_kg": 0.0,
+        "M0_kg": 106317.84317705291,
+        "M1_kg": 106317.84317705291,
+        "boundary_out_kg": 0.0,
+        "steps": 80,
+        "wall_s": 0.293
+      },
+      "detail": "All four faces no-flux: boundary salt export is exactly zero and M1-M0 equals the ledger prediction."
+    },
+    {
+      "name": "2_density_contrast_zero",
+      "passed": true,
+      "metrics": {
+        "ledger_closure_rel": 0.0,
+        "density_coefficient_gamma": 0.0,
+        "max_face_speed_without_buoyancy_m_s": 0.0,
+        "uniform_field_max_drift": 0.0,
+        "analytic_diffusion_max_abs_err": 1.652652840711255e-05,
+        "analytic_diffusion_rel_err": 3.3869367528556414e-06,
+        "analytic_test": "Neumann cosine mode, D=1e-4, t=1e5s, explicit FV"
+      },
+      "detail": "gamma=0 removes the buoyancy flux; with no forcing the field stays static, and the diffusion kernel reproduces the exact cosine-series solution within spatial/time discretisation error."
+    },
+    {
+      "name": "3_well_flow_sign_switch",
+      "passed": true,
+      "metrics": {
+        "closure_rel_pure_fresh_inj": 4.904953574402147e-17,
+        "well_kind": "switching",
+        "pumping_steps": 40,
+        "injection_steps": 40,
+        "salt_extracted_kg": 191.80392462330454,
+        "produced_salinity_kg_m3": 11.987745288956528,
+        "well_ledger_recompute_rel_err": 0.0,
+        "seawater_injection_salt_kg": 560.0,
+        "closure_rel_seawater_inj": 1.0065319045921949e-16
+      },
+      "detail": "The same well resolves pumping (Q<0, salt removed at screen C) then injection (Q>0, salt added at C_inj); the ledger tracks both signs and closes against an independent series recomputation."
+    },
+    {
+      "name": "4_pump_and_inject_simultaneously",
+      "passed": true,
+      "metrics": {
+        "closure_rel": 1.7888500137822766e-16,
+        "kinds": {
+          "P1": "pumping",
+          "I1": "injection"
+        },
+        "first_step_phases": {
+          "P1": "pumping",
+          "I1": "injection"
+        },
+        "P1_salt_extracted_kg": 239.88736994100333,
+        "P1_produced_salinity_kg_m3": 9.995307080875147,
+        "I1_injected_salt_kg": 630.0,
+        "I1_injected_water_m3_per_m": 18.00000000000002,
+        "well_ledger_recompute_rel_err": 0.0,
+        "well_salt_signed_kg": 390.1126300589967
+      },
+      "detail": "A pumping well and an injection well run concurrently from step one; both salt terms enter the same conservative ledger and close."
+    },
+    {
+      "name": "5_missing_pump_data_no_mass_deletion",
+      "passed": true,
+      "metrics": {
+        "hold_last_closure_rel": 4.904953574402147e-17,
+        "zero_policy_closure_rel": 8.091704848789171e-17,
+        "held_vs_complete_max_field_err": 0.0,
+        "held_vs_complete_mass_rel_err": 0.0,
+        "missing_resolutions_recorded": 30,
+        "statuses_seen": [
+          "held_last_known",
+          "ok"
+        ],
+        "zero_policy_min_concentration": 11.988100843392937,
+        "zero_policy_M1_kg": 96672.0504264408
+      },
+      "detail": "Missing samples are resolved by an explicit policy through the same rate->source->ledger path. hold-last is bit-for-bit equivalent to complete telemetry; zero-gap closes the ledger with no salt removal and no NaN/negative field."
+    },
+    {
+      "name": "6_memory_300x900_under_520MiB",
+      "passed": true,
+      "metrics": {
+        "grid_shape": [
+          300,
+          900
+        ],
+        "peak_rss_mib": 101.46,
+        "sla_mib": 520.0,
+        "elapsed_s": 13.942,
+        "steps": 15,
+        "closure_rel": 1.3789990682044864e-16
+      },
+      "detail": "Subprocess running the real 300x900 engine; peak RSS measured via getrusage(RUSAGE_SELF)."
+    },
+    {
+      "name": "7_interactive_submit_p99_under_65ms",
+      "passed": true,
+      "metrics": {
+        "p50_ms": 0.918,
+        "p95_ms": 1.191,
+        "p99_ms": 1.333,
+        "max_ms": 1.366,
+        "mean_ms": 0.94,
+        "n": 80,
+        "sla_p99_ms": 65.0
+      },
+      "detail": "Real stdlib HTTP server, POST /api/v1/submit with the 300x900 scheme payload; latency covers JSON parse + validation + enqueue."
+    }
+  ]
+}

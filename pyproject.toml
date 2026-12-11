@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coastal-salt-eval"
+version = "1.0.0"
+description = "Coastal pump-and-injection scheme evaluation: salt-wedge position, concentration field and wellhead salinity with conservative finite-volume transport."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+coastal-salt = "coastal_salt.cli:main"
+
+[tool.setuptools]
+packages = ["coastal_salt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: exercises the real 300x900 engine or its subprocess memory probe (~15-30 s)",
+]
